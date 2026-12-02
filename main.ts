@@ -8,7 +8,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const OUTPUT_PATH = "/output/entry.txt";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const OUTPUT_PATH = outDir.endsWith("/") ? outDir + "entry.txt" : outDir + "/entry.txt";
 
 // The winning line, picked from the ten candidates scored in CANDIDATES.md
 // against the published judge brief: it reads instantly as a product review
